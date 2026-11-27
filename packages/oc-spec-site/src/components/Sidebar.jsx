@@ -72,6 +72,7 @@ const navItems = [
           { id: 'oauth2-resource-owner', label: 'Resource Owner Password' },
           { id: 'oauth2-authorization-code', label: 'Authorization Code' },
           { id: 'oauth2-implicit', label: 'Implicit' },
+          { id: 'oauth2-client-authentication', label: 'Client Authentication' },
         ]
       },
     ]

@@ -1182,7 +1182,44 @@
         "placement": {
           "type": "string",
           "enum": ["basic_auth_header", "body"],
-          "description": "Where credentials are placed in the request"
+          "description": "Where the client secret is placed in the request. Applies to client_secret authentication"
+        },
+        "authentication": {
+          "type": "string",
+          "enum": ["client_secret", "private_key_jwt"],
+          "description": "How the client authenticates at the token endpoint. Defaults to client_secret. private_key_jwt sends a JWT signed with the client's private key as client_assertion (RFC 7523, OpenID Connect Core 1.0 Section 9)"
+        },
+        "privateKey": {
+          "type": "object",
+          "description": "Private key (PEM format) that signs the client assertion. Applies to private_key_jwt authentication. Use type 'text' for inline key, 'file' for file path.",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": ["file", "text"]
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": ["type", "value"],
+          "additionalProperties": false
+        },
+        "privateKeyPassphrase": {
+          "type": "string",
+          "description": "Passphrase of an encrypted private key (optional). Applies to private_key_jwt authentication"
+        },
+        "signingAlgorithm": {
+          "type": "string",
+          "enum": ["RS256", "RS384", "RS512", "PS256", "PS384", "PS512", "ES256", "ES384", "ES512"],
+          "description": "JWS algorithm that signs the client assertion. Applies to private_key_jwt authentication. Defaults to RS256"
+        },
+        "keyId": {
+          "type": "string",
+          "description": "Key ID sent as the kid header of the client assertion, to select the key in the authorization server's JWK Set. Applies to private_key_jwt authentication"
+        },
+        "assertionAudience": {
+          "type": "string",
+          "description": "Audience (aud claim) of the client assertion, usually the authorization server's issuer identifier or token endpoint URL. Applies to private_key_jwt authentication"
         }
       },
       "additionalProperties": false

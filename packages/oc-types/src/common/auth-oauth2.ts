@@ -39,12 +39,39 @@ export interface OAuth2Settings {
 }
 
 /**
+ * JWS algorithms for a private_key_jwt client assertion (RFC 7523)
+ */
+export type OAuth2ClientAssertionSigningAlgorithm =
+  | 'RS256'
+  | 'RS384'
+  | 'RS512'
+  | 'PS256'
+  | 'PS384'
+  | 'PS512'
+  | 'ES256'
+  | 'ES384'
+  | 'ES512';
+
+/**
  * OAuth 2.0 Client Credentials
  */
 export interface OAuth2ClientCredentials {
   clientId?: string;
   clientSecret?: string;
+  /** Where the client secret is placed. Applies to client_secret authentication */
   placement?: 'basic_auth_header' | 'body';
+  /** How the client authenticates at the token endpoint (defaults to client_secret) */
+  authentication?: 'client_secret' | 'private_key_jwt';
+  /** Private key (PEM format) that signs the client assertion. Applies to private_key_jwt */
+  privateKey?: { type: 'file' | 'text'; value: string };
+  /** Passphrase of an encrypted private key. Applies to private_key_jwt */
+  privateKeyPassphrase?: string;
+  /** JWS algorithm of the client assertion (defaults to RS256). Applies to private_key_jwt */
+  signingAlgorithm?: OAuth2ClientAssertionSigningAlgorithm;
+  /** kid header of the client assertion. Applies to private_key_jwt */
+  keyId?: string;
+  /** aud claim of the client assertion. Applies to private_key_jwt */
+  assertionAudience?: string;
 }
 
 /**

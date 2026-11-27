@@ -16,6 +16,7 @@ export type {
   OAuth2TokenPlacement,
   OAuth2TokenConfig,
   OAuth2Settings,
+  OAuth2ClientAssertionSigningAlgorithm,
   OAuth2ClientCredentials,
   OAuth2ResourceOwner,
   OAuth2PKCE,

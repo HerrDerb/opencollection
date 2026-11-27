@@ -76,6 +76,7 @@ function Content({ section, schema }) {
       case 'oauth2-resource-owner':
       case 'oauth2-authorization-code':
       case 'oauth2-implicit':
+      case 'oauth2-client-authentication':
         return <AuthType authType="auth-oauth2" schema={schema} />
       case 'request-body':
         return <RequestBody />

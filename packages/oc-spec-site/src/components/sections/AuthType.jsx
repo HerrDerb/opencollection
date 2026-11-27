@@ -87,6 +87,21 @@ settings:
   autoFetchToken: true
   autoRefreshToken: true`;
 
+  const privateKeyJwtExample = `type: oauth2
+flow: client_credentials
+accessTokenUrl: "https://api.example.com/oauth/token"
+credentials:
+  clientId: "your-client-id"
+  authentication: private_key_jwt
+  privateKey:
+    type: file
+    value: "keys/client.pem"
+  privateKeyPassphrase: "{{privateKeyPassphrase}}"
+  signingAlgorithm: ES256
+  keyId: "key-1"
+  assertionAudience: "https://api.example.com"
+scope: "read write"`;
+
   const resourceOwnerExample = `type: oauth2
 flow: resource_owner_password_credentials
 accessTokenUrl: "https://api.example.com/oauth/token"
@@ -130,6 +145,7 @@ state: "random-state-string"`;
       const resourceOwnerFlow = schema.$defs.OAuth2ResourceOwnerPasswordFlow;
       const authCodeFlow = schema.$defs.OAuth2AuthorizationCodeFlow;
       const implicitFlow = schema.$defs.OAuth2ImplicitFlow;
+      const clientCredentials = schema.$defs.OAuth2ClientCredentials;
 
       return (
         <>
@@ -211,6 +227,25 @@ state: "random-state-string"`;
             
             <h4 className={typography.heading.h3}>Example</h4>
             <CodeBlock code={implicitExample} language="yaml" />
+          </div>
+
+          {/* Client authentication */}
+          <div id="oauth2-client-authentication" className="section-divider">
+            <h3 className={typography.heading.h2}>Client Authentication</h3>
+            <p className={`${typography.body.default} ${spacing.element}`}>{clientCredentials.description}</p>
+            <p className={`${typography.body.default} ${spacing.element}`}>
+              The client credentials, resource owner password and authorization code flows authenticate the client at the token endpoint. By default the client sends its client secret. With <code>private_key_jwt</code> it instead sends a short-lived JWT signed with its private key, and the authorization server verifies it with the registered public key.
+            </p>
+
+            <h4 className={typography.heading.h3}>Properties</h4>
+            <PropertyTable
+              properties={clientCredentials.properties}
+              order={['clientId', 'clientSecret', 'placement', 'authentication', 'privateKey', 'privateKeyPassphrase', 'signingAlgorithm', 'keyId', 'assertionAudience']}
+              required={clientCredentials.required}
+            />
+
+            <h4 className={typography.heading.h3}>Example</h4>
+            <CodeBlock code={privateKeyJwtExample} language="yaml" />
           </div>
         </>
       );
